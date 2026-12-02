@@ -6,7 +6,7 @@
       "name": "veganify",
       "dependencies": {
         "@ericblade/quagga2": "^1.13.0",
-        "@frontendnetwork/veganify": "2.1.36",
+        "@frontendnetwork/veganify": "2.1.45",
         "@radix-ui/react-dialog": "^1.3.1",
         "@radix-ui/react-slot": "^1.5.0",
         "@radix-ui/react-switch": "^1.4.1",
@@ -131,7 +131,7 @@
 
     "@formatjs/intl-localematcher": ["@formatjs/intl-localematcher@0.8.7", "", { "dependencies": { "@formatjs/fast-memoize": "3.1.5" } }, "sha512-1R/ljfRKG1fUhKG4F0lUmrEKPkr/PlHqbgQ8xeYQYYunXu5/0+vbQeeVgGAgydp13Tq+S1X5Qjn6L90hijXjHg=="],
 
-    "@frontendnetwork/veganify": ["@frontendnetwork/veganify@2.1.36", "", {}, "sha512-uP/8eyHPAsGgclPVGCPhfeggV87cZNtF7Gm0uct093zwQsVn5aNFJtT2XpqN0pgT9G3RhSOUW2ZPrUQKU44KBg=="],
+    "@frontendnetwork/veganify": ["@frontendnetwork/veganify@2.1.45", "", {}, "sha512-xzhrK62+0hfLDo9pJR3cdVBJDYgwPOE2k3rruLH/vi87fhCQINiLN1cn+1DUdXong9s9cWdhgYcg2v5hbnssqA=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 
