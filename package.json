@@ -80,7 +80,7 @@
     "happy-dom": "21.0.4",
     "husky": "^9.1.7",
     "lint-staged": "17.6.0",
-    "oxlint": "^1.93.0",
+    "oxlint": "^1.95.0",
     "semantic-release": "^25.0.9",
     "ultracite": "8.3.1"
   },
