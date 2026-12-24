@@ -56,7 +56,7 @@
     "class-variance-authority": "^0.7.1",
     "cnfast": "^0.2.0",
     "lucide-react": "^1.88.0",
-    "motion": "^14.14.0",
+    "motion": "^15.0.3",
     "next": "16.5.1",
     "next-intl": "4.17.2",
     "react": "19.3.1",
