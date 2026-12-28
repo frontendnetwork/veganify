@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from "bun:test";
-import type { WebMCP } from "@mcp-b/webmcp-types";
+import type { WebMCP } from "webmcp-types";
 import { GlobalWindow } from "happy-dom";
 import { type ReactNode, StrictMode } from "react";
 import type { ScannerProps } from "@/components/Scanner/models/scanner";
@@ -8,13 +8,10 @@ import type { EmptyToolInput, ToolDescriptor } from "./models/webmcp";
 const domWindow = new GlobalWindow();
 Object.assign(globalThis, {
   CustomEvent: domWindow.CustomEvent,
-  cancelAnimationFrame: domWindow.cancelAnimationFrame.bind(domWindow),
   Document: domWindow.Document,
-  document: domWindow.document,
   Element: domWindow.Element,
   Event: domWindow.Event,
   FocusEvent: domWindow.FocusEvent,
-  getComputedStyle: domWindow.getComputedStyle.bind(domWindow),
   HTMLButtonElement: domWindow.HTMLButtonElement,
   HTMLDivElement: domWindow.HTMLDivElement,
   HTMLElement: domWindow.HTMLElement,
@@ -25,10 +22,13 @@ Object.assign(globalThis, {
   MutationObserver: domWindow.MutationObserver,
   Node: domWindow.Node,
   NodeFilter: domWindow.NodeFilter,
-  navigator: domWindow.navigator,
   ResizeObserver: domWindow.ResizeObserver,
-  requestAnimationFrame: domWindow.requestAnimationFrame.bind(domWindow),
   SVGElement: domWindow.SVGElement,
+  cancelAnimationFrame: domWindow.cancelAnimationFrame.bind(domWindow),
+  document: domWindow.document,
+  getComputedStyle: domWindow.getComputedStyle.bind(domWindow),
+  navigator: domWindow.navigator,
+  requestAnimationFrame: domWindow.requestAnimationFrame.bind(domWindow),
   window: domWindow,
 });
 

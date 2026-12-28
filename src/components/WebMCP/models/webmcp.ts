@@ -1,4 +1,4 @@
-import type { WebMCP } from "@mcp-b/webmcp-types";
+import type { WebMCP } from "webmcp-types";
 
 import type { ProductResult } from "@/models/ProductResults";
 import type { Sources } from "@/models/Sources";

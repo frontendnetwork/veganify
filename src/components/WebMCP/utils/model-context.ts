@@ -1,6 +1,6 @@
 "use client";
 
-import type { WebMCP } from "@mcp-b/webmcp-types";
+import type { WebMCP } from "webmcp-types";
 
 type NavigatorWithLegacyModelContext = Navigator & {
   readonly modelContext?: WebMCP.ModelContext;

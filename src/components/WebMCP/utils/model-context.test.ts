@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
 
-import type { WebMCP } from "@mcp-b/webmcp-types";
+import type { WebMCP } from "webmcp-types";
 
 import { getModelContext } from "./model-context";
 
@@ -16,11 +16,11 @@ const originalNavigatorDescriptor = Object.getOwnPropertyDescriptor(
 const context: WebMCP.ModelContext = Object.assign(new EventTarget(), {
   executeTool: async (): Promise<string> => "",
   getTools: async (): Promise<WebMCP.RegisteredTool[]> => [],
+  ontoolactivated: null,
+  ontoolcancel: null,
   ontoolchange: null,
-  registerTool: (
-    _tool: WebMCP.ModelContextTool,
-    _options?: WebMCP.ModelContextRegisterToolOptions,
-  ): Promise<void> => Promise.resolve(),
+  registerTool: (): Promise<void> => Promise.resolve(),
+  waitForToolsUntil: () => undefined,
 });
 
 const installBrowserGlobals = (

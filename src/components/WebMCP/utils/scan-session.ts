@@ -113,7 +113,7 @@ export class ScanSession {
       if (signal) {
         const handleAbort = () => this.settleReject(new AbortError());
         activeScan.signalListener = handleAbort;
-        signal.addEventListener("abort", handleAbort, { once: true });
+        signal.addEventListener("abort", handleAbort);
       }
 
       activeScan.timerId = this.timer.setTimeout(() => {

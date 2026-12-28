@@ -1,4 +1,4 @@
-FROM oven/bun:1.4.4-alpine AS base
+FROM oven/bun:1.5.0-alpine AS base
 
 # Install dependencies only when needed
 FROM base AS deps
@@ -31,7 +31,7 @@ ENV NEXT_PUBLIC_STAGING=$NEXT_PUBLIC_STAGING
 RUN bun run build
 
 # Production image, copy all the files and run next
-FROM node:20-alpine AS runner
+FROM node:24-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV production

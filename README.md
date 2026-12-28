@@ -36,7 +36,8 @@ The [Veganify Ingredients API](https://github.com/frontendnetwork/Veganify-API) 
 
 ### Prerequisites
 
-- [Bun](https://bun.sh) 1.4.4 (package manager, formatter, test runner and runtime)
+- [Bun](https://bun.sh) 1.5.0 (package manager, formatter, test runner and runtime)
+- [Node.js](https://nodejs.org) 24.24.0 (local tooling and production runtime)
 
 ### Getting Started
 

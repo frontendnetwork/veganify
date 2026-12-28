@@ -18,16 +18,14 @@ import { FetchStatus } from "@/models/FetchStatus";
 
 import { fetchProduct } from "./product-actions";
 
+type ProductLookup = (barcode: string) => Promise<unknown>;
+
 // Mock Veganify
 mock.module("@frontendnetwork/veganify", () => {
   const mockInstance = {
     getProductByBarcode: mock(),
   };
   return {
-    __esModule: true,
-    default: {
-      getInstance: mock(() => mockInstance),
-    },
     NotFoundError: class extends Error {
       constructor(message: string) {
         super(message);
@@ -48,18 +46,22 @@ mock.module("@frontendnetwork/veganify", () => {
         this.statusCode = statusCode;
       }
     },
+    __esModule: true,
+    default: {
+      getInstance: mock(() => mockInstance),
+    },
   };
 });
 
 describe("fetchProduct", () => {
   const originalError = console.error;
-  let mockVeganify: { getProductByBarcode: Mock<(...args: any[]) => any> };
+  let mockVeganify: { getProductByBarcode: Mock<ProductLookup> };
 
   beforeEach(() => {
     console.error = mock() as typeof console.error;
-    (Veganify.getInstance as Mock<(...args: any[]) => any>).mockClear();
+    (Veganify.getInstance as Mock<typeof Veganify.getInstance>).mockClear();
     mockVeganify = {
-      getProductByBarcode: mock().mockResolvedValue({
+      getProductByBarcode: mock<ProductLookup>().mockResolvedValue({
         product: {
           productname: "Test Product",
           vegan: true,
@@ -72,8 +74,8 @@ describe("fetchProduct", () => {
         status: 200,
       }),
     };
-    (Veganify.getInstance as Mock<(...args: any[]) => any>).mockReturnValue(
-      mockVeganify,
+    (Veganify.getInstance as Mock<typeof Veganify.getInstance>).mockReturnValue(
+      mockVeganify as unknown as ReturnType<typeof Veganify.getInstance>,
     );
   });
 

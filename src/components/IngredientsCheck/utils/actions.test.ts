@@ -9,16 +9,16 @@ import { FetchStatus } from "@/models/FetchStatus";
 
 import { checkIngredients } from "./actions";
 
+type IngredientCheck = ReturnType<
+  typeof Veganify.getInstance
+>["checkIngredientsListV1"];
+
 // Mock Veganify
 mock.module("@frontendnetwork/veganify", () => {
   const mockInstance = {
     checkIngredientsListV1: mock(),
   };
   return {
-    __esModule: true,
-    default: {
-      getInstance: mock(() => mockInstance),
-    },
     ValidationError: class extends Error {
       constructor(message: string) {
         super(message);
@@ -33,18 +33,22 @@ mock.module("@frontendnetwork/veganify", () => {
         this.statusCode = statusCode;
       }
     },
+    __esModule: true,
+    default: {
+      getInstance: mock(() => mockInstance),
+    },
   };
 });
 
 describe("checkIngredients", () => {
   let mockVeganifyInstance: {
-    checkIngredientsListV1: Mock<(...args: any[]) => any>;
+    checkIngredientsListV1: Mock<IngredientCheck>;
   };
 
   beforeEach(() => {
-    (Veganify.getInstance as Mock<(...args: any[]) => any>).mockClear();
+    (Veganify.getInstance as Mock<typeof Veganify.getInstance>).mockClear();
     mockVeganifyInstance = {
-      checkIngredientsListV1: mock().mockResolvedValue({
+      checkIngredientsListV1: mock<IngredientCheck>().mockResolvedValue({
         code: "200",
         data: {
           maybe_not_vegan: [],
@@ -57,8 +61,10 @@ describe("checkIngredients", () => {
         status: "success",
       }),
     };
-    (Veganify.getInstance as Mock<(...args: any[]) => any>).mockReturnValue(
-      mockVeganifyInstance,
+    (Veganify.getInstance as Mock<typeof Veganify.getInstance>).mockReturnValue(
+      mockVeganifyInstance as unknown as ReturnType<
+        typeof Veganify.getInstance
+      >,
     );
   });
 
